@@ -1,0 +1,46 @@
+[package]
+name = "duckyoke"
+version = "0.3.0"
+edition = "2021"
+authors = ["David William"]
+license = "MIT"
+repository = "https://github.com/sluucke/duckyoke"
+description = "DuckYoke: mouse yoke for Microsoft Flight Simulator. Mouse moves the yoke, wheel moves the rudder, both at once"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+# Compiles assets/duckyoke.rc (icons, manifest, version info) into the exe.
+[build-dependencies]
+embed-resource = "3"
+
+# A panic must kill the whole process: a dead UI thread next to a live mouse
+# hook would leave the cursor frozen with no way to turn the yoke off.
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+strip = true

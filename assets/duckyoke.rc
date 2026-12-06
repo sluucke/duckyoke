@@ -1,0 +1,39 @@
+#pragma code_page(65001)
+
+// Icon ids are mirrored in src/tray.rs. Id 1 is the first icon group, so it is
+// also the one Explorer shows for the executable.
+1 ICON "icon-original.ico"
+2 ICON "tray-color.ico"
+3 ICON "tray-dark-theme.ico"
+4 ICON "tray-light-theme.ico"
+5 ICON "tray-inactive.ico"
+6 ICON "tray-yoke.ico"
+
+// RT_MANIFEST
+1 24 "duckyoke.manifest"
+
+1 VERSIONINFO
+FILEVERSION 0,3,0,0
+PRODUCTVERSION 0,3,0,0
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "David William"
+            VALUE "FileDescription", "DuckYoke"
+            VALUE "FileVersion", "0.3.0"
+            VALUE "InternalName", "DuckYoke"
+            VALUE "LegalCopyright", "Copyright © 2026 David William"
+            VALUE "OriginalFilename", "DuckYoke.exe"
+            VALUE "ProductName", "DuckYoke"
+            VALUE "ProductVersion", "0.3.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

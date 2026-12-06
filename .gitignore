@@ -1,0 +1,13 @@
+/target
+/dist
+
+# Third-party tools kept locally for reference only. Not part of DuckYoke.
+/Better Controls 1.0.1_4hSms/
+/SR MSFS MouseYoke_cvxkD/
+
+# Source pack of the brand assets. The files the build uses are in /assets.
+/duckyoke-icons/
+
+# Written next to the exe at run time.
+duckyoke.toml
+duckyoke.log
