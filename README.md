@@ -45,6 +45,15 @@ the simulator on the same computer. It does not change any simulator file.
 > something does not work for you, please [open an issue](https://github.com/sluucke/duckyoke/issues)
 > and attach `duckyoke.log`.
 
+## Download
+
+Get `DuckYoke.exe` from the [latest release](https://github.com/sluucke/duckyoke/releases/latest).
+There is nothing to install: put the file in a folder of its own and run it.
+
+The exe is not code-signed, so Windows SmartScreen may warn the first time
+you run it ("More info" > "Run anyway"). Each release lists the SHA-256 of
+the file. You can also [build it yourself](#build).
+
 ## Use
 
 1. Start `DuckYoke.exe`. It stays in the system tray.
